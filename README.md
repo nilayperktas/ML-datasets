@@ -1,73 +1,79 @@
-# Machine Learning Midterm Project
+# Machine Learning | Breast Cancer & Wine
 
-## Project Overview
+A comparative machine learning study using two scikit-learn datasets to evaluate supervised classification and unsupervised clustering. The project investigates how feature scaling, hyperparameter choices, and random seeds affect model performance.
 
-This project compares classification and clustering algorithms using two datasets from scikit-learn:
+**Project type:** Individual academic project · **Status:** Completed experiments  
+**Stack:** Python, pandas, NumPy, scikit-learn, Matplotlib, Seaborn, Jupyter Notebook
 
-- Breast Cancer Wisconsin (569 samples, 30 features, 2 classes)
-- Wine (178 samples, 13 features, 3 classes)
+## Dataset overview
 
-## Classification Algorithms
+| Dataset | Observations | Features | Classes |
+|---|---:|---:|---:|
+| Breast Cancer Wisconsin (Diagnostic) | 569 | 30 | 2 |
+| Wine | 178 | 13 | 3 |
+| **Total** | **747** | | |
 
-- Decision Tree (max_depth: 2, 3, 5, 10, None)
-- K-Nearest Neighbors (k: 1, 3, 5, 7, 11)
-- Gaussian Naive Bayes (default parameters)
+## Experimental design
 
-Each configuration is evaluated using three random seeds (42, 52, 62) and two feature representations (Scaled and Unscaled).
+- Classification: K-Nearest Neighbors (KNN), Decision Tree, and Gaussian Naive Bayes.
+- Clustering: K-Means with 2 clusters for Breast Cancer and 3 for Wine.
+- Compared scaled and unscaled feature representations across random seeds 42, 52, and 62.
+- Used stratified train/validation/test splits (approximately 70%/10%/20%), with a fixed held-out test set for each dataset.
+- Fitted StandardScaler only on training data and selected the classifier using mean validation macro-F1, not test performance.
+- Recorded 132 classification model fits and 12 K-Means fits, with CSV summaries and 22 visualizations.
 
-Model selection is based on mean validation Macro-F1, without using test results.
+## Held-out classification results
 
-## Clustering
+The selected models and metrics below are from [classifier_test.csv](results/classifier_test.csv).
 
-K-Means clustering is performed using 2 clusters for Breast Cancer and 3 clusters for Wine.
+| Dataset | Selected configuration | Test observations | Accuracy | Macro-F1 | ROC-AUC |
+|---|---|---:|---:|---:|---:|
+| Breast Cancer | KNN, k=7, scaled | 114 | 97.37% | 0.9713 | 0.9888 |
+| Wine | KNN, k=11, scaled | 36 | 100.00% | 1.0000 | 1.0000 |
 
-Clustering performance is evaluated using Adjusted Rand Index (ARI) and Silhouette Score.
+These scores describe the specific held-out splits, not guaranteed performance on new populations. The Wine test set is small.
 
-## Data Preprocessing
+## Clustering results
 
-- Stratified Train/Validation/Test splitting (approximately 70% / 10% / 20%)
-- Fixed Test Set with random_state=42
-- StandardScaler fitted only on Training data
-- No feature selection or dimensionality reduction
+Adjusted Rand Index (ARI) and silhouette score capture different aspects of clustering. Scaling improved agreement with the dataset labels (ARI) on both held-out sets, while silhouette scores decreased.
 
-## Project Files
+| Dataset | Unscaled ARI | Scaled ARI | Unscaled silhouette | Scaled silhouette |
+|---|---:|---:|---:|---:|
+| Breast Cancer | 0.5585 | 0.7354 | 0.7120 | 0.3251 |
+| Wine | 0.3733 | 0.9088 | 0.4929 | 0.2711 |
 
-- `breast_cancer.ipynb` — Breast Cancer analysis and experiments
-- `wine.ipynb` — Wine analysis and experiments
-- `figures/` — Visualizations and evaluation plots
-- `results/` — Classification and K-Means CSV results
-- `requirements.txt` — Python dependencies
+[View clustering results](results/kmeans_test.csv) · [All result tables](results/)
 
-## Installation
+## Visualizations
 
-Install dependencies:
+| Breast Cancer | Wine |
+|---|---|
+| ![Breast Cancer ROC curve](figures/breast_cancer_roc_curve.png) | ![Wine ROC curves](figures/wine_roc_curves.png) |
+
+[Confusion matrices and further figures](figures/)
+
+## Reproduce the analysis
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/nilayperktas/ML-datasets.git
+cd ML-datasets
+python -m pip install -r requirements.txt
+jupyter notebook
 ```
 
-Open and run the notebooks in this order:
+Run [breast_cancer.ipynb](breast_cancer.ipynb) and [wine.ipynb](wine.ipynb) from top to bottom. The datasets are loaded through scikit-learn; no separate dataset download is needed. The notebooks contain the experimental workflow, outputs, and visualizations.
 
-1. `breast_cancer.ipynb`
-2. `wine.ipynb`
+## Repository contents
 
-Run each notebook from top to bottom.
+| Path | Purpose |
+|---|---|
+| `breast_cancer.ipynb` | Breast Cancer experiments |
+| `wine.ipynb` | Wine experiments |
+| `figures/` | Exploratory and evaluation figures |
+| `results/` | Per-run, summary, and test CSVs |
+| `requirements.txt` | Python dependencies |
 
-## Results
+## Walkthrough and AI disclosure
 
-The project includes:
-
-- 132 classification model fits
-- 12 K-Means model fits
-- 6 combined result CSV files
-- Classification and clustering visualizations
-
-## Reproducibility
-
-Random seeds 42, 52 and 62 are used for the experiments. The same fixed Test Set is preserved across seeds for each dataset.
-
-## Project Links
-
-GitHub Repository: https://github.com/nilayperktas/ML-datasets
-
-Video Walkthrough: [https://youtu.be/wrGKTAP3cp0](https://youtu.be/wrGKTAp3cp0)
+- [Video walkthrough](https://youtu.be/wrGKTAp3cp0)
+- [AI disclosure](AI_DISCLOSURE.md): ChatGPT assisted with code development, debugging, explanations, and documentation. The experiments were executed and the results reviewed in VS Code.
